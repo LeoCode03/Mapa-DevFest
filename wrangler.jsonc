@@ -17,8 +17,8 @@
     {
       "binding": "DB",
       "database_name": "devfest",
-      // Al publicar: reemplazar por el id que devuelve `npx wrangler d1 create devfest`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Base "devfest" en la cuenta de Cloudflare de producción
+      "database_id": "0270d942-5996-491b-a77c-369c93d71c8d",
       "migrations_dir": "migrations"
     }
   ],
@@ -26,8 +26,8 @@
   // Fotos del reto
   "r2_buckets": [
     { "binding": "FOTOS", "bucket_name": "devfest-fotos" }
-  ]
+  ],
 
-  // Al publicar, descomentar para que solo /devfest pase por este Worker:
-  // ,"routes": [{ "pattern": "llajtasoft.com/devfest*", "zone_name": "llajtasoft.com" }]
+  // Solo /devfest pasa por este Worker; el resto de llajtasoft.com no cambia.
+  "routes": [{ "pattern": "llajtasoft.com/devfest*", "zone_name": "llajtasoft.com" }]
 }

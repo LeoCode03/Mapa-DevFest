@@ -45,6 +45,8 @@ Sin ninguna clave, el panel lee las fotos con Tesseract en el navegador mientras
 
 ## Publicar en llajtasoft.com/devfest
 
+> Ya está publicado (Worker `devfest-mapa`, base D1 `devfest`, bucket R2 `devfest-fotos`). Para publicar cambios basta con `npm run deploy`. Los pasos de abajo son para montarlo desde cero en otra cuenta.
+
 ```bash
 npx wrangler login
 npx wrangler d1 create devfest              # copia el database_id en wrangler.jsonc

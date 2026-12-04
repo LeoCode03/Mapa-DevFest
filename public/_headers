@@ -1,0 +1,14 @@
+/devfest/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=()
+
+/devfest/admin*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+/devfest/assets/*.js
+  Cache-Control: public, max-age=300
+
+/devfest/assets/*.css
+  Cache-Control: public, max-age=300

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<meta name="robots" content="noindex">
+<title>Modo desarrollador · DevFest Cochabamba 2026</title>
+<link rel="icon" href="/devfest/assets/img/pin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/devfest/assets/base.css">
+<link rel="stylesheet" href="/devfest/assets/paginas.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/devfest/" aria-label="Volver al mapa"><img src="/devfest/assets/img/logo-devfest.png" alt="DevFest Cochabamba 2026" width="144" height="40"></a>
+    <span class="chip" id="miCodigo">DEV-····</span>
+  </div>
+</header>
+
+<main class="page">
+  <section class="estado-msg" id="cargando"><span class="spinner" aria-hidden="true"></span><p class="hint">Cargando…</p></section>
+
+  <section class="estado-msg" id="sinAcceso" hidden>
+    <p class="code-err" id="sinCodigo" data-text="401" aria-hidden="true">401</p>
+    <h1 id="sinTitulo">No autorizado</h1>
+    <p class="hint" id="sinTexto">¿Ya participas?</p>
+    <a class="btn light" href="/devfest/">Volver al mapa</a>
+  </section>
+
+  <section id="reto" hidden>
+    <div style="display:grid;gap:22px">
+      <div class="term mini">
+        <div class="term-bar"><i></i><i></i><i></i><em>devfest — modo desarrollador</em></div>
+        <pre class="term-out"><span>$ devfest --reto</span>
+<span class="ok">&gt; modo desarrollador: activo</span></pre>
+      </div>
+
+      <h1 class="reto-yoda">Si chamba quieres tener, una foto con los <b>expert devs</b> tener.</h1>
+      <p class="reto-instr" id="cerrado" hidden>El reto ya cerró. Gracias por jugar.</p>
+
+      <div class="cuadros" id="cuadros"></div>
+    </div>
+
+    <div class="vacio" id="vacio">
+      <div class="mascota" id="mascota">
+        <p class="burbuja" id="burbuja" aria-live="polite"></p>
+        <svg class="clawd" viewBox="0 0 16 11" shape-rendering="crispEdges" role="img" aria-label="Mascota pixelada de Claude">
+          <g fill="#D97757">
+            <rect x="2" y="0" width="12" height="7"/>
+            <rect x="0" y="3" width="2" height="2"/>
+            <rect x="14" y="3" width="2" height="2"/>
+          </g>
+          <rect x="4" y="2" width="1" height="2" fill="#1D1D1D"/>
+          <rect x="11" y="2" width="1" height="2" fill="#1D1D1D"/>
+          <g class="patas-a" fill="#D97757"><rect x="3" y="7" width="1" height="3"/><rect x="9" y="7" width="1" height="3"/></g>
+          <g class="patas-b" fill="#D97757"><rect x="6" y="7" width="1" height="3"/><rect x="12" y="7" width="1" height="3"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:22px">
+      <section class="espejo" aria-labelledby="tEspejo">
+        <h2 id="tEspejo">Sácale una foto al psicólogo del espejo</h2>
+        <div id="cuadroSelfie" style="display:contents"></div>
+      </section>
+
+      <section class="enviar" id="enviar">
+        <p class="hint" id="falta">Te faltan 4 fotos.</p>
+        <button class="btn primary block" id="btnEnviar" type="button" disabled>Enviar reto</button>
+        <div class="confirmar" id="confirmar" hidden>
+          <p><b>¿Enviar ahora?</b> Después ya no podrás cambiar las fotos.</p>
+          <div class="route-actions">
+            <button class="btn primary" id="btnSi" type="button">Sí, enviar</button>
+            <button class="btn" id="btnNo" type="button">Revisar fotos</button>
+          </div>
+        </div>
+        <p class="error" id="envErr" hidden></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="hecho" id="hecho" hidden aria-live="polite">
+    <span class="check-big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg></span>
+    <h2>Reto completado</h2>
+    <p id="hechoNombre"></p>
+    <div class="mini-fotos" id="miniFotos"></div>
+    <p class="pista" id="hechoAnuncio"></p>
+    <a class="btn light" href="/devfest/">Volver al mapa</a>
+  </section>
+</main>
+<input type="file" id="archivo" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/devfest/assets/comun.js"></script>
+<script src="/devfest/assets/reto.js"></script>
+</body>
+</html>

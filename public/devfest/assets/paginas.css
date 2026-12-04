@@ -1,0 +1,82 @@
+/* Registro (participa) y reto · solo celular */
+.page{ position:relative; max-width:480px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); padding-block:20px 28px; display:grid; gap:22px; overflow:hidden; }
+
+/* Portada */
+.hero{ position:relative; display:grid; gap:16px; justify-items:center; text-align:center; padding-block:18px 4px; }
+.hero .logo-big{ width:min(300px,82%); height:auto; }
+.deco{ position:absolute; pointer-events:none; animation:float 5s ease-in-out infinite; }
+.deco.d1{ width:54px; top:0; left:-6px; --r:-12deg; }
+.deco.d2{ width:58px; top:6px; right:-8px; --r:10deg; animation-delay:-1.5s; }
+.deco.d3{ width:46px; bottom:-6px; left:4px; --r:8deg; animation-delay:-3s; }
+.deco.d4{ width:52px; bottom:-10px; right:2px; --r:-6deg; animation-delay:-2.2s; }
+.participa{ font-size:clamp(40px,12vw,54px); line-height:.98; letter-spacing:-.015em; }
+.participa .yg{ font-size:.5em; font-weight:500; color:var(--text-3); letter-spacing:0; }
+.participa .del{ display:block; font-size:.5em; font-weight:500; margin-top:6px; }
+.lema{ display:flex; width:100%; max-width:380px; border-radius:999px; overflow:hidden; font-weight:700; font-size:13.5px; }
+.lema span{ flex:1; padding:7px 4px; text-align:center; color:#fff; }
+.lema span:nth-child(1){ background:var(--blue); } .lema span:nth-child(2){ background:var(--green); }
+.lema span:nth-child(3){ background:var(--yellow); color:var(--ink-on-light); } .lema span:nth-child(4){ background:var(--red); }
+.intro{ color:var(--text-2); font-size:16px; max-width:34ch; }
+
+/* Formulario */
+.card-form{ background:var(--surface); border-radius:24px; padding:20px; display:grid; gap:16px; }
+.check{ display:flex; gap:12px; align-items:flex-start; font-size:14px; color:var(--text-2); cursor:pointer; }
+.check input{ width:22px; height:22px; flex:none; margin:1px 0 0; accent-color:var(--blue); }
+.link-btn{ background:none; border:0; padding:6px 0; color:var(--blue-300); font-weight:500; text-decoration:underline; text-underline-offset:3px; cursor:pointer; justify-self:center; }
+
+/* Registro listo */
+.listo{ background:var(--surface); border-radius:24px; padding:24px 20px; display:grid; gap:14px; text-align:center; justify-items:center; }
+.listo h2{ font-size:30px; }
+.codigo{ width:100%; border:2px dashed var(--line); border-radius:18px; padding:14px; display:grid; gap:4px; }
+.codigo strong{ font:700 34px/1.1 var(--mono); letter-spacing:.06em; color:var(--yellow-300); }
+.pista{ font:500 15px/1.5 var(--mono); color:var(--text-3); }
+
+/* ---------- Reto ---------- */
+#reto{ display:grid; gap:22px; }
+.term.mini .term-out{ min-height:0; padding-bottom:14px; }
+.reto-yoda{ font-size:clamp(30px,9vw,38px); line-height:1.08; }
+.reto-yoda b{ color:var(--yellow); }
+.reto-instr{ color:var(--text-2); }
+
+.cuadros{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.cuadro{ display:grid; gap:6px; justify-items:center; align-content:start; text-align:center; background:none; border:0; padding:0; color:var(--text); cursor:pointer; min-width:0; -webkit-tap-highlight-color:transparent; }
+.cuadro:disabled{ cursor:default; }
+.box{ position:relative; width:100%; aspect-ratio:1; background:#fff; border-radius:18px; display:grid; place-items:center; overflow:hidden; }
+.box img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.box .mas{ width:34%; height:auto; color:var(--ink-on-light); opacity:.55; }
+.box .ok{ position:absolute; top:6px; right:6px; width:24px; height:24px; border-radius:50%; background:var(--green); display:grid; place-items:center; box-shadow:0 0 0 2px #fff; }
+.box .ok svg{ width:14px; height:14px; fill:#fff; }
+.box .cargando{ position:absolute; inset:0; display:grid; place-items:center; background:rgba(255,255,255,.75); color:var(--ink-on-light); }
+.box .cargando .spinner{ width:26px; height:26px; border-width:3px; }
+.cuadro .nom{ font-weight:700; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.cuadro .ig{ font:500 12.5px/1.2 var(--mono); color:var(--blue-300); overflow-wrap:anywhere; }
+
+.vacio{ min-height:72vh; display:grid; place-items:center; align-content:center; gap:18px; }
+.mascota{ display:grid; justify-items:center; gap:16px; opacity:0; }
+.mascota.play{ opacity:1; }
+.burbuja{ position:relative; max-width:280px; background:#fff; color:var(--ink-on-light); border-radius:18px; padding:14px 16px; font:500 16px/1.4 var(--mono); min-height:3em; opacity:0; transform:translateY(6px); transition:opacity .3s, transform .3s; }
+.burbuja::after{ content:""; position:absolute; left:50%; bottom:-9px; margin-left:-9px; border:9px solid transparent; border-bottom:0; border-top-color:#fff; }
+.mascota.hablar .burbuja{ opacity:1; transform:none; }
+.clawd{ width:132px; height:auto; image-rendering:pixelated; }
+.mascota.play .clawd{ animation:entrar 2.2s steps(11) both; }
+.mascota.play .patas-a{ animation:pasoA .36s steps(1) 6; }
+.mascota.play .patas-b{ animation:pasoB .36s steps(1) 6; }
+@keyframes entrar{ from{ transform:translateX(-60vw) } to{ transform:none } }
+@keyframes pasoA{ 0%{ transform:translateY(0) } 50%{ transform:translateY(-1px) } }
+@keyframes pasoB{ 0%{ transform:translateY(-1px) } 50%{ transform:translateY(0) } }
+
+.espejo{ display:grid; gap:12px; justify-items:center; text-align:center; }
+.espejo h2{ font-size:26px; line-height:1.15; }
+.espejo .cuadro{ width:min(240px,70%); }
+
+.enviar{ background:var(--surface); border-radius:24px; padding:18px; display:grid; gap:12px; }
+.confirmar{ display:grid; gap:10px; }
+.confirmar .route-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+.estado-msg{ text-align:center; display:grid; gap:14px; justify-items:center; padding-block:40px; }
+.estado-msg .code-err{ font-size:84px; }
+.hecho{ background:var(--surface); border-radius:24px; padding:26px 20px; display:grid; gap:12px; text-align:center; justify-items:center; }
+.hecho h2{ font-size:30px; }
+.hecho .check-big{ width:64px; height:64px; border-radius:50%; background:var(--green); display:grid; place-items:center; }
+.hecho .check-big svg{ width:34px; height:34px; fill:#fff; }
+.mini-fotos{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; }
+.mini-fotos img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#fff; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D1D1D">
+<title>Participa · DevFest Cochabamba 2026</title>
+<link rel="icon" href="/devfest/assets/img/pin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/devfest/assets/base.css">
+<link rel="stylesheet" href="/devfest/assets/paginas.css">
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <img class="deco d1" src="/devfest/assets/img/chispa.png" alt="">
+    <img class="deco d2" src="/devfest/assets/img/android.png" alt="">
+    <img class="logo-big" src="/devfest/assets/img/logo-devfest.png" alt="DevFest Cochabamba 2026" width="720" height="200">
+    <h1 class="participa">Participa <span class="yg">y gana</span><span class="del">del DevFest</span></h1>
+    <div class="lema" aria-hidden="true"><span>Conecta</span><span>Crea</span><span>Construye</span><span>Comparte</span></div>
+  </section>
+
+  <section id="registro" aria-labelledby="tReg">
+    <form class="card-form" id="fRegistro" novalidate>
+      <h2 id="tReg" class="intro">Déjanos tus datos y mantente atento durante el evento.</h2>
+      <div class="field">
+        <label for="nombre">Nombre y apellido</label>
+        <input class="input" id="nombre" name="nombre" autocomplete="name" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="celular">Celular</label>
+        <input class="input" id="celular" name="celular" inputmode="numeric" autocomplete="tel" placeholder="70000000" maxlength="16" required>
+      </div>
+      <div class="field">
+        <label for="instagram">Usuario de Instagram</label>
+        <input class="input" id="instagram" name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@tuusuario" maxlength="31" required>
+      </div>
+      <label class="check" for="consent">
+        <input type="checkbox" id="consent" name="consent">
+        <span>Acepto que GDG Cochabamba guarde mis datos y las fotos que suba durante el DevFest, y que un servicio automático lea el texto de esas fotos. Se borran después del evento.</span>
+      </label>
+      <p class="error" id="regErr" hidden></p>
+      <button class="btn primary block" type="submit" id="btnReg">Participar</button>
+      <button class="link-btn" type="button" id="verRecuperar">Ya me registré en otro celular o navegador</button>
+    </form>
+
+    <form class="card-form" id="fRecuperar" hidden novalidate>
+      <h2 class="intro">Recupera tu registro con tu celular y el código que te dimos.</h2>
+      <div class="field"><label for="rCel">Celular</label><input class="input" id="rCel" inputmode="numeric" autocomplete="tel" placeholder="70000000"></div>
+      <div class="field"><label for="rCod">Tu código</label><input class="input" id="rCod" autocapitalize="characters" placeholder="DEV-7K2Q"></div>
+      <p class="error" id="recErr" hidden></p>
+      <button class="btn primary block" type="submit">Recuperar mi registro</button>
+      <button class="link-btn" type="button" id="verRegistro">Volver al registro</button>
+    </form>
+  </section>
+
+  <section class="listo" id="listo" hidden aria-live="polite">
+    <h2 id="listoTitulo">¡Listo!</h2>
+    <p>Ya estás participando.</p>
+    <div class="codigo">
+      <span class="eyebrow">Tu código</span>
+      <strong id="listoCodigo">DEV-····</strong>
+      <span class="hint">Guárdalo: lo necesitas si cambias de celular o de navegador.</span>
+    </div>
+    <p class="pista">Todo está en el mapa… incluso lo que no existe.</p>
+    <a class="btn primary block" href="/devfest/">Ver el mapa del evento</a>
+  </section>
+</main>
+<img class="blocks" src="/devfest/assets/img/bloques.png" alt="" width="1400" height="192">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/devfest/assets/comun.js"></script>
+<script src="/devfest/assets/participa.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D1D1D">
+<title>Mapa · DevFest Cochabamba 2026</title>
+<meta name="description" content="Dónde estás, qué charla o taller hay en cada aula y cómo llegar.">
+<link rel="icon" href="/devfest/assets/img/pin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/devfest/assets/base.css">
+<link rel="stylesheet" href="/devfest/assets/mapa.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <button class="logo" id="logo" type="button" aria-label="DevFest Cochabamba 2026">
+      <img src="/devfest/assets/img/logo-devfest.png" alt="DevFest Cochabamba 2026" width="144" height="40">
+    </button>
+    <div class="clock">
+      <span class="clock-time" id="clock">--:--</span>
+      <span class="clock-sub" id="clockSub">Hora Bolivia</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="here" id="here" aria-label="Tu ubicación">
+    <span class="here-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+    <div class="here-txt">
+      <span class="eyebrow">Estás en</span>
+      <strong id="hereName">Sin ubicación</strong>
+      <span class="f" id="hereFloor"></span>
+    </div>
+    <button class="btn small" id="btnBano" type="button">Baño más cercano</button>
+  </section>
+
+  <p class="banner" id="banner" hidden></p>
+
+  <div class="floortabs" id="tabs" role="group" aria-label="Elegir piso"></div>
+
+  <figure class="plan-wrap">
+    <svg id="plan" viewBox="-16 -16 432 470" role="group" aria-label="Plano del piso"></svg>
+    <figcaption class="legend">
+      <span><i class="sw vivo"></i>En vivo</span>
+      <span><i class="sw pronto"></i>Empieza pronto</span>
+      <span><i class="sw"></i>Libre</span>
+      <span><i class="sw aqui"></i>Estás aquí</span>
+      <span><i class="sw ruta"></i>Ruta</span>
+    </figcaption>
+  </figure>
+
+  <section class="route" id="route" hidden aria-live="polite">
+    <div class="route-h">
+      <div><span class="eyebrow">Cómo llegar</span><strong id="routeTo"></strong></div>
+      <button class="x" id="routeClose" type="button" aria-label="Quitar la ruta">×</button>
+    </div>
+    <ol class="steps" id="routeSteps"></ol>
+    <div class="route-actions" id="routeActions"></div>
+    <p class="hint" id="routeNote"></p>
+  </section>
+
+  <section class="block" aria-labelledby="nowTitle">
+    <h2 id="nowTitle">Ahora en este piso</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="block" aria-labelledby="bTitle">
+    <h2 id="bTitle">Todo el edificio</h2>
+    <figure class="building">
+      <svg id="iso" viewBox="0 -252 440 336" role="group" aria-label="Vista 3D de los pisos del edificio"></svg>
+      <figcaption class="hint">Toca un piso para ver su plano. La línea punteada vertical son las gradas.</figcaption>
+    </figure>
+  </section>
+
+  <section class="block" aria-labelledby="oTitle">
+    <h2 id="oTitle">En otros pisos</h2>
+    <div class="others" id="others"></div>
+  </section>
+
+  <details class="demo" id="demo" hidden open>
+    <summary>Modo prueba <small>Solo organizadores</small></summary>
+    <div class="demo-body">
+      <label for="qrSel">QR escaneado</label>
+      <select id="qrSel" class="input"></select>
+      <p class="url" id="qrUrl"></p>
+      <label for="timeSel">Hora simulada <output id="timeOut" for="timeSel">--:--</output></label>
+      <input type="range" id="timeSel" min="510" max="990" step="5">
+      <div class="route-actions">
+        <button class="btn small" id="btnReal" type="button">Usar hora real</button>
+      </div>
+      <p class="hint" id="demoNote"></p>
+    </div>
+  </details>
+</main>
+
+<footer class="foot">
+  <p>Edificio de Post Grado · Universidad Católica Boliviana “San Pablo”</p>
+  <p>Plano esquemático, no está a escala · GDG Cochabamba</p>
+</footer>
+<img class="blocks" src="/devfest/assets/img/bloques.png" alt="" width="1400" height="192">
+
+<!-- Detalle de un aula -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-h">
+    <div><span class="eyebrow" id="sheetFloor"></span><h2 id="sheetTitle"></h2><p class="hint" id="sheetTrack"></p></div>
+    <button class="x" id="sheetClose" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<!-- 404 -->
+<div class="ovl" id="m404" hidden role="dialog" aria-modal="true" aria-labelledby="t404">
+  <div class="card-err">
+    <p class="code-err" data-text="404" aria-hidden="true">404</p>
+    <h2 id="t404">Aula no encontrada</h2>
+    <p>Entra en modo desarrollador.</p>
+    <button class="btn light" type="button" data-close>Volver al mapa</button>
+  </div>
+</div>
+
+<!-- 401: no registrado -->
+<div class="ovl" id="m401" hidden role="dialog" aria-modal="true" aria-labelledby="t401">
+  <div class="card-err">
+    <p class="code-err" data-text="401" aria-hidden="true">401</p>
+    <h2 id="t401">No autorizado</h2>
+    <p>¿Ya participas?</p>
+    <button class="btn ghost small" id="btnRecuperar" type="button">Me registré en otro celular o navegador</button>
+    <form id="fRecuperar" hidden novalidate>
+      <div class="field"><label for="rCel">Celular</label><input class="input" id="rCel" name="celular" inputmode="numeric" autocomplete="tel" placeholder="70000000"></div>
+      <div class="field"><label for="rCod">Tu código</label><input class="input" id="rCod" name="codigo" autocapitalize="characters" placeholder="DEV-7K2Q"></div>
+      <p class="error" id="rErr" hidden></p>
+      <button class="btn primary block" type="submit">Recuperar mi registro</button>
+    </form>
+    <button class="btn light" type="button" data-close>Volver al mapa</button>
+  </div>
+</div>
+
+<!-- Modo desarrollador -->
+<div class="ovl" id="mDev" hidden role="dialog" aria-modal="true" aria-labelledby="tDev">
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><em>devfest — modo desarrollador</em></div>
+    <pre class="term-out" id="termOut"></pre>
+    <div class="term-final" id="termFinal" hidden>
+      <p class="yoda" id="tDev">Si chamba quieres tener, una foto con los <b>expert devs</b> tener.</p>
+      <a class="btn primary" href="/devfest/reto">Continuar</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/devfest/assets/comun.js"></script>
+<script src="/devfest/assets/plano.js"></script>
+<script src="/devfest/assets/mapa.js"></script>
+</body>
+</html>

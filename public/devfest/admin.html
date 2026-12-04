@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D1D1D">
+<meta name="robots" content="noindex">
+<title>Panel · DevFest Cochabamba 2026</title>
+<link rel="icon" href="/devfest/assets/img/pin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/devfest/assets/base.css">
+<link rel="stylesheet" href="/devfest/assets/admin.css">
+</head>
+<body>
+<header class="adm-top no-print">
+  <div class="adm-top-in">
+    <img class="adm-logo" src="/devfest/assets/img/logo-devfest.png" alt="DevFest Cochabamba 2026" width="130" height="36">
+    <span class="adm-title">Panel del reto</span>
+    <span class="ocr-pill" id="ocrPill" hidden></span>
+    <button class="btn small ghost" id="btnSalir" type="button" hidden>Salir</button>
+  </div>
+</header>
+
+<main class="adm-wrap">
+  <form class="login card" id="fLogin" novalidate>
+    <h1>Panel del reto</h1>
+    <p class="hint">Solo para organizadores del DevFest.</p>
+    <div class="field"><label for="clave">Clave de administrador</label><input class="input" type="password" id="clave" autocomplete="current-password"></div>
+    <p class="error" id="loginErr" hidden></p>
+    <button class="btn primary block" type="submit">Entrar</button>
+  </form>
+
+  <div id="app" hidden>
+    <nav class="tabs no-print" role="tablist" aria-label="Secciones del panel">
+      <button role="tab" type="button" aria-selected="true" data-tab="participantes">Participantes</button>
+      <button role="tab" type="button" aria-selected="false" data-tab="cronograma">Cronograma</button>
+      <button role="tab" type="button" aria-selected="false" data-tab="ajustes">Ajustes</button>
+      <button role="tab" type="button" aria-selected="false" data-tab="qrs">QRs</button>
+    </nav>
+
+    <!-- Participantes -->
+    <section class="tabpanel" id="tab-participantes" role="tabpanel">
+      <div class="aviso" id="aviso" hidden role="alert"></div>
+      <div class="stats" id="stats"></div>
+      <section class="cand" id="cand" aria-live="polite"></section>
+      <div class="filtros">
+        <div class="chips-f" role="group" aria-label="Filtrar">
+          <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="completaron" aria-pressed="false">Enviaron</button>
+          <button type="button" data-filtro="cumplen" aria-pressed="false">Cumplen 4/4</button>
+          <button type="button" data-filtro="pendientes" aria-pressed="false">Por revisar</button>
+        </div>
+        <input class="input" id="buscar" type="search" placeholder="Buscar nombre, código, @ o celular" aria-label="Buscar participante">
+      </div>
+      <div class="plist" id="plist"></div>
+    </section>
+
+    <!-- Cronograma -->
+    <section class="tabpanel" id="tab-cronograma" role="tabpanel" hidden>
+      <div class="card cron-tools">
+        <h2>Retrasar lo que falta</h2>
+        <p class="hint">Suma (o resta) minutos a todas las sesiones que empiezan desde una hora. Revisa y guarda: el mapa se actualiza solo en menos de un minuto.</p>
+        <div class="tools-row">
+          <div class="field"><label for="retDesde">Desde</label><input class="input" type="time" id="retDesde" value="09:00"></div>
+          <div class="field"><label for="retMin">Minutos</label><input class="input" type="number" id="retMin" value="10" min="-60" max="180" step="5"></div>
+          <button class="btn" type="button" id="btnRetrasar">Aplicar</button>
+        </div>
+      </div>
+      <div id="cronLista" class="cron-lista"></div>
+      <div class="save-bar">
+        <span class="hint" id="cronCambios">Sin cambios</span>
+        <button class="btn primary" type="button" id="btnGuardarCron" disabled>Guardar cronograma</button>
+      </div>
+    </section>
+
+    <!-- Ajustes -->
+    <section class="tabpanel" id="tab-ajustes" role="tabpanel" hidden>
+      <form class="card ajustes" id="fAjustes" novalidate>
+        <h2>Experts del reto</h2>
+        <p class="hint">Aparecen en los 3 cuadros del reto. El OCR busca su @ y el del GDG en cada foto.</p>
+        <div id="expertsCampos" class="experts"></div>
+        <div class="field"><label for="gdgIg">Instagram del GDG</label><input class="input" id="gdgIg" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="anuncio">Mensaje al terminar el reto</label><input class="input" id="anuncio" maxlength="200"></div>
+        <label class="check"><input type="checkbox" id="retoAbierto"> <span>Reto abierto (se pueden subir y enviar fotos)</span></label>
+        <label class="check"><input type="checkbox" id="registroAbierto"> <span>Registro abierto</span></label>
+        <p class="error" id="ajErr" hidden></p>
+        <button class="btn primary" type="submit">Guardar ajustes</button>
+      </form>
+      <div class="card">
+        <h2>Lectura automática de etiquetas</h2>
+        <p class="hint" id="ocrInfo"></p>
+      </div>
+      <div class="card">
+        <h2>Avisos por Telegram</h2>
+        <p class="hint" id="tgEstado"></p>
+        <button class="btn" type="button" id="btnProbarAviso">Enviar aviso de prueba</button>
+        <p class="hint">Este panel también suena y muestra un aviso cuando aparece un posible ganador, mientras esté abierto.</p>
+      </div>
+    </section>
+
+    <!-- QRs -->
+    <section class="tabpanel" id="tab-qrs" role="tabpanel" hidden>
+      <div class="card no-print">
+        <h2>Códigos QR para imprimir</h2>
+        <div class="field"><label for="qrBase">Dirección publicada</label><input class="input" id="qrBase" spellcheck="false"></div>
+        <p class="hint">Imprime cada QR en una hoja completa. Debajo va la dirección en texto, por si alguien no puede escanear.</p>
+        <button class="btn primary" type="button" id="btnImprimir">Imprimir QRs</button>
+      </div>
+      <div class="qr-grid" id="qrGrid"></div>
+    </section>
+  </div>
+</main>
+
+<div class="ovl det-ovl" id="detalle" hidden role="dialog" aria-modal="true" aria-labelledby="dTitulo">
+  <div class="det">
+    <div class="det-h">
+      <div><span class="eyebrow" id="dCodigo"></span><h2 id="dTitulo"></h2><p class="hint" id="dMeta"></p></div>
+      <button class="x" type="button" id="dCerrar" aria-label="Cerrar">×</button>
+    </div>
+    <div class="det-body" id="dBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="/devfest/assets/comun.js"></script>
+<script src="/devfest/assets/plano.js"></script>
+<script src="/devfest/assets/admin.js"></script>
+</body>
+</html>
